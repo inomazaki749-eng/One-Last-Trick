@@ -1,0 +1,363 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Basmala</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Cairo',sans-serif;
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.15)),
+    linear-gradient(45deg,#5b3a29,#70492d,#5b3a29);
+    overflow:hidden;
+}
+
+#landing{
+    width:100%;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:60px;
+    padding:30px;
+}
+
+.paper{
+    width:420px;
+    min-height:500px;
+    background:#fffef8;
+    padding:40px;
+    border-radius:4px;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+    transform:rotate(-3deg);
+    position:relative;
+    line-height:2;
+}
+
+.paper:before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:40px;
+    height:40px;
+    background:#ece8d9;
+    clip-path:polygon(0 0,100% 0,0 100%);
+}
+
+.paper-text{
+    font-size:1.1rem;
+    color:#333;
+}
+
+.agenda{
+    width:320px;
+    height:430px;
+    background:linear-gradient(135deg,#3d2215,#6d4127);
+    border-radius:10px;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    cursor:pointer;
+    transition:.4s;
+    position:relative;
+}
+
+.agenda:hover{
+    transform:translateY(-8px);
+}
+
+.agenda h1{
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.agenda p{
+    opacity:.8;
+}
+
+#bookView{
+    display:none;
+    width:100%;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+}
+
+.book{
+    width:90%;
+    max-width:900px;
+    height:650px;
+    background:#fffef8;
+    box-shadow:0 25px 60px rgba(0,0,0,.4);
+    border-radius:8px;
+    position:relative;
+    overflow:hidden;
+}
+
+.book:before{
+    content:'';
+    position:absolute;
+    right:70px;
+    top:0;
+    width:2px;
+    height:100%;
+    background:#d24b4b;
+}
+
+.page{
+    height:100%;
+    padding:60px 100px;
+    background:
+    repeating-linear-gradient(
+      transparent,
+      transparent 34px,
+      #d7e6ff 35px
+    );
+}
+
+.page h2{
+    color:#222;
+    margin-bottom:30px;
+    font-size:2rem;
+}
+
+.page p{
+    color:#444;
+    line-height:2.2;
+    font-size:1.15rem;
+}
+
+.nav{
+    position:absolute;
+    bottom:20px;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    padding:0 40px;
+}
+
+.btn{
+    border:none;
+    background:#5a3826;
+    color:white;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:1.4rem;
+}
+
+.pageNumber{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#666;
+}
+
+.closeBtn{
+    position:absolute;
+    top:20px;
+    left:20px;
+    border:none;
+    background:#5a3826;
+    color:white;
+    padding:10px 18px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.fadeIn{
+    animation:fade .6s;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:900px){
+
+    body{
+        overflow:auto;
+    }
+
+    #landing{
+        flex-direction:column;
+        height:auto;
+        padding:40px 20px;
+    }
+
+    .paper{
+        width:100%;
+    }
+
+    .agenda{
+        width:100%;
+        max-width:320px;
+    }
+
+    .book{
+        width:95%;
+        height:85vh;
+    }
+
+    .page{
+        padding:40px;
+    }
+
+    .book:before{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="landing">
+
+    <div class="paper">
+        <div class="paper-text">
+            قولتلك قبل كدا ان جراب الحاوي مش بيفضي بس المرادي انا بعمل اخر trick ليا
+            و مش عشان تغيري رأيك او قرارك بس عشان يا بسملة انا مش عايزك تكرهيني
+            لأن انا عمري ما حبطل اطلبك من ربنا حتي لو قررتي حاجة تانية
+            فانا مش حعرف اعمل ده لو انتي كارهاني.
+        </div>
+    </div>
+
+    <div class="agenda" onclick="openBook()">
+        <h1>📔 Basmala</h1>
+        <p>اضغطي لفتح الأجندة</p>
+    </div>
+
+</div>
+
+<div id="bookView">
+
+    <div class="book">
+
+        <button class="closeBtn" onclick="closeBook()">✕</button>
+
+        <div class="page fadeIn">
+            <h2 id="title"></h2>
+            <p id="content"></p>
+        </div>
+
+        <div class="pageNumber" id="pageNumber"></div>
+
+        <div class="nav">
+            <button class="btn" onclick="prevPage()">❮</button>
+            <button class="btn" onclick="nextPage()">❯</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const pages = [
+
+{
+title:"عنوان الصفحة الأولى",
+content:"اكتب كلامك هنا..."
+},
+
+{
+title:"عنوان الصفحة الثانية",
+content:"اكتب كلامك هنا..."
+},
+
+{
+title:"عنوان الصفحة الثالثة",
+content:"اكتب كلامك هنا..."
+},
+
+{
+title:"الصفحة الأخيرة",
+content:"اكتب رسالتك الأخيرة هنا ❤️"
+}
+
+];
+
+let currentPage = 0;
+
+function renderPage(){
+
+document.getElementById('title').innerText =
+pages[currentPage].title;
+
+document.getElementById('content').innerText =
+pages[currentPage].content;
+
+document.getElementById('pageNumber').innerText =
+`${currentPage+1} / ${pages.length}`;
+
+}
+
+function openBook(){
+
+document.getElementById('landing').style.display='none';
+document.getElementById('bookView').style.display='flex';
+
+renderPage();
+
+}
+
+function closeBook(){
+
+document.getElementById('bookView').style.display='none';
+document.getElementById('landing').style.display='flex';
+
+}
+
+function nextPage(){
+
+if(currentPage < pages.length-1){
+
+currentPage++;
+renderPage();
+
+}
+
+}
+
+function prevPage(){
+
+if(currentPage > 0){
+
+currentPage--;
+renderPage();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+```
